@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RUMEX SHOP FF — алмазы Free Fire</title>
+<meta name="theme-color" content="#070b1f" id="metaTheme">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<script>try{var _s=JSON.parse(localStorage.getItem('rx_session')||'null');if(!_s||!_s.phone||(!_s.dev&&!(_s.exp>Date.now())))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="cursorGlow"></div>
+<div class="lights" id="lights"></div>
+
+<!-- ШАПКА -->
+<header>
+  <div class="nav">
+    <button class="logo" data-go="home"><span class="hat">🎅</span><b>RUMEX SHOP FF</b></button>
+    <nav class="links" id="navDesktop"></nav>
+    <div class="nav-right">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Тема: тёмная или светлая" title="Тёмная / светлая тема">🌙</button>
+      <button type="button" class="bal-chip" id="balChip" data-go="wallet" title="Мой баланс">💰 0,00 смн.</button>
+      <a class="btn ice small wa-top" data-wa target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Меню">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu"></div>
+</header>
+
+<main>
+
+<!-- 1. ГЛАВНАЯ -->
+<section class="page" id="p-home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge fu">❄️ Новый год: +10% алмазов в подарок к каждому пакету</span>
+        <h1 class="fu" style="animation-delay:.1s"><span class="grad">RUMEX SHOP FF</span><br>Алмазы к Новому году 🎄</h1>
+        <p class="fu" style="animation-delay:.2s">Пополнение Free Fire по ID аккаунта. Без пароля, быстро и с праздничными бонусами. Выбери товар, введи ID — остальное сделаем мы.</p>
+        <div class="hero-btns fu" style="animation-delay:.3s">
+          <button class="btn" data-go="diamonds">💎 Купить алмазы</button>
+          <button class="btn ice" data-go="vouchers">🎟️ Ваучеры</button>
+        </div>
+        <div class="stats fu" style="animation-delay:.4s">
+          <div class="stat"><b data-count="24">0</b><span>часа на связи</span></div>
+          <div class="stat"><b data-count="15">0</b><span>товаров</span></div>
+          <div class="stat"><b data-count="10">0</b><span>% бонус</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <div class="gem-big" id="heroGem"></div>
+        <span class="emo e1">🎁</span><span class="emo e2">⛄</span><span class="emo e3">🔔</span>
+      </div>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+  <div class="wrap">
+    <h2 class="title xmas reveal" style="margin-bottom:26px">🔥 Хиты продаж</h2>
+    <div class="grid g4" id="homeProducts"></div>
+    <div class="glass countdown-box reveal" style="margin-top:50px">
+      <div style="color:var(--soft);font-size:14px">До Нового 2027 года осталось</div>
+      <div class="cd" id="countdown"></div>
+    </div>
+  </div>
+  <div style="height:60px"></div>
+</section>
+
+<!-- 2. АЛМАЗЫ -->
+<section class="page block" id="p-diamonds">
+  <div class="wrap">
+    <h2 class="title">💎 Алмазы Free Fire</h2>
+    <p class="sub">Выбери пакет, введи ID — алмазы придут на аккаунт. К каждому пакету +10% в подарок.</p>
+    <div class="grid g3" id="listDiamonds"></div>
+  </div>
+</section>
+
+<!-- 3. ВАУЧЕРЫ -->
+<section class="page block" id="p-vouchers">
+  <div class="wrap">
+    <h2 class="title">🎟️ Ваучеры и пропуск прокачки</h2>
+    <p class="sub">У каждого товара своя карточка. Цены в сомони (смн.)</p>
+    <div class="grid g3" id="listVouchers"></div>
+  </div>
+</section>
+
+<!-- 4. АКЦИИ -->
+<section class="page block" id="p-sale">
+  <div class="wrap">
+    <h2 class="title xmas">🎄 Новогодние акции</h2>
+    <p class="sub">Праздничные предложения нашего магазина</p>
+    <div class="cols3">
+      <div class="glass promo tilt"><div class="big">🎁</div><h3>+10% алмазов</h3><p>К каждому пакету добавляется +10% алмазов в подарок — чем больше пакет, тем больше бонус.</p></div>
+      <div class="glass promo tilt"><div class="big">⛄</div><h3>Ваучеры</h3><p>Недельные и месячные ваучеры на ежедневные алмазы — выгодно для активных игроков.</p></div>
+      <div class="glass promo tilt"><div class="big">🦌</div><h3>Только ID</h3><p>Пароль не нужен никогда: заказ оформляется только по ID аккаунта.</p></div>
+    </div>
+    <h3 class="title xmas" style="font-size:34px;margin:50px 0 24px">Новогодние предложения</h3>
+    <div class="grid g4" id="saleProducts"></div>
+  </div>
+</section>
+
+<!-- 5. КАК КУПИТЬ -->
+<section class="page block" id="p-how">
+  <div class="wrap">
+    <h2 class="title">🧭 Как купить</h2>
+    <p class="sub">Четыре простых шага</p>
+    <div class="steps">
+      <div class="glass step"><div class="num">1</div><div><b>Выбери товар</b><span>Алмазы или ваучер — нажми «Купить».</span></div></div>
+      <div class="glass step"><div class="num">2</div><div><b>Напиши ID аккаунта</b><span>ID — цифры в профиле игры (Free Fire → профиль → ID).</span></div></div>
+      <div class="glass step"><div class="num">3</div><div><b>Отправь заказ в WhatsApp</b><span>Сообщение с товаром, суммой и ID создаётся автоматически.</span></div></div>
+      <div class="glass step"><div class="num">4</div><div><b>Получи алмазы</b><span>После подтверждения оплаты мы пополним аккаунт.</span></div></div>
+    </div>
+    <div class="center"><button class="btn" data-go="diamonds">Перейти к покупке 🎄</button></div>
+  </div>
+</section>
+
+<!-- 5б. БАЛАНС -->
+<section class="page block" id="p-wallet">
+  <div class="wrap">
+    <h2 class="title">💰 Мой баланс</h2>
+    <p class="sub">Пополни баланс один раз — и покупай алмазы с баланса в один клик</p>
+    <div id="walletBox"></div>
+  </div>
+</section>
+
+<!-- 6. ЗАКАЗ -->
+<section class="page block" id="p-order">
+  <div class="wrap">
+    <h2 class="title">📦 Мой заказ</h2>
+    <p class="sub">Проверь данные и отправь заказ в WhatsApp</p>
+    <div id="orderBox"></div>
+  </div>
+</section>
+
+<!-- 7. ОТЗЫВЫ -->
+<section class="page block" id="p-reviews">
+  <div class="wrap">
+    <h2 class="title">⭐ Отзывы</h2>
+    <p class="sub">Что говорят игроки о RUMEX SHOP FF</p>
+    <div class="rv-layout">
+      <div class="glass rv-sum" id="rvSummary"></div>
+      <div class="glass rv-form" id="reviewForm">
+        <h3>Оставь отзыв</h3>
+        <input id="rvName" placeholder="Твоё имя / ник" maxlength="30">
+        <div class="stars-pick" id="starsPick" role="radiogroup" aria-label="Оценка">
+          <button type="button" data-s="1">★</button><button type="button" data-s="2">★</button><button type="button" data-s="3">★</button><button type="button" data-s="4">★</button><button type="button" data-s="5">★</button>
+        </div>
+        <input type="hidden" id="rvStars" value="5">
+        <textarea id="rvText" rows="3" placeholder="Расскажи, как прошла покупка" maxlength="300"></textarea>
+        <button type="button" class="btn" id="rvBtn">Отправить отзыв 🎁</button>
+      </div>
+    </div>
+    <div class="rv" id="reviewList"></div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="page block" id="p-faq">
+  <div class="wrap">
+    <h2 class="title">❓ Частые вопросы</h2>
+    <p class="sub">Ответы на самое важное</p>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- 9. О НАС -->
+<section class="page block" id="p-about">
+  <div class="wrap">
+    <h2 class="title">🎅 О магазине</h2>
+    <p class="sub">RUMEX SHOP FF — пополнение Free Fire по ID</p>
+    <div class="glass about">
+      <div>
+        <p>Мы помогаем игрокам Free Fire пополнять аккаунт алмазами и покупать ваучеры по ID.</p>
+        <p>Работаем просто: ты выбираешь товар, пишешь ID, мы связываемся в WhatsApp и подтверждаем заказ.</p>
+        <small>Магазин не является официальным представителем Garena. Free Fire — торговая марка её владельца.</small>
+      </div>
+      <div class="mini">
+        <div><i>⚡</i>Быстро</div><div><i>💬</i>На связи</div><div><i>🎁</i>Бонусы</div><div><i>🔒</i>Только ID</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. КОНТАКТЫ -->
+<section class="page block" id="p-contacts">
+  <div class="wrap">
+    <h2 class="title">📞 Контакты</h2>
+    <p class="sub">Пиши нам — ответим как можно быстрее</p>
+    <div class="contact">
+      <a class="glass tilt" id="telLink"><div class="ci">📱</div><small>Телефон</small><b>409022222</b></a>
+      <a class="glass tilt" data-wa target="_blank" rel="noopener"><div class="ci">💬</div><small>WhatsApp</small><b>409022222</b></a>
+    </div>
+    <div class="glass note">🕒 Отвечаем ежедневно, в праздники тоже! С Новым годом 🎆</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>🎄 RUMEX SHOP FF</b>
+  <a class="f-wa" id="logoutLink" href="#" style="display:none"></a>
+  <a class="f-wa" data-wa target="_blank" rel="noopener">💬 WhatsApp · 409022222</a>
+  <small>© 2027 · Магазин не аффилирован с Garena</small>
+</footer>
+
+
+<!-- МОДАЛКА -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Оформление заказа</h3><button id="mClose" aria-label="Закрыть">✕</button></div>
+    <div class="m-prod"><div class="thumb" id="mImg"></div><div><b id="mName"></b><em id="mPrice"></em></div></div>
+    <div id="buyForm">
+      <label>ID аккаунта Free Fire *
+        <input id="fId" inputmode="numeric" maxlength="14" placeholder="Например: 123456789" autocomplete="off">
+      </label>
+      <label>Ник в игре (по желанию)
+        <input id="fNick" placeholder="Твой ник" maxlength="30">
+      </label>
+      <div class="err" id="fErr">ID должен состоять только из цифр (6–14).</div>
+      <button type="button" class="btn block" id="confirmBtn">Подтвердить заказ 🎁</button>
+    </div>
+  </div>
+</div>
+
+<!-- ВХОД ПО SMS -->
+<div class="auth-gate" id="authGate"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
